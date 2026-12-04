@@ -8,8 +8,21 @@ const conversionRoutes = require('./routes/conversionRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+const allowedOrigins = (
+  process.env.FRONTEND_URL || 'http://localhost:5173'
+)
+  .split(',')
+  .map((origin) => origin.trim());
+
 app.use(cors({
-  origin: 'http://localhost:5173'
+  origin: (origin, callback) => {
+    // Allow requests without an Origin header, such as health checks.
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error('Origin not allowed by CORS'));
+  }
 }));
 
 app.use(express.json());
@@ -24,6 +37,6 @@ app.get('/', (req, res) => {
 app.use('/api/health', healthRoutes);
 app.use('/api/convert', conversionRoutes);
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`❤️PDF server running on port ${PORT}`);
 });
