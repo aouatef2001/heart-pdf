@@ -1,0 +1,238 @@
+/* ==============================
+   NAVBAR
+============================== */
+
+.navbar {
+  width: 100%;
+  height: 76px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-container {
+  width: min(1240px, 90%);
+  height: 100%;
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: var(--text-dark);
+}
+
+.logo-heart {
+  color: var(--primary);
+  font-size: 38px;
+  line-height: 1;
+}
+
+/* NAVIGATION */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 42px;
+  height: 100%;
+}
+
+.nav-link {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 15px;
+
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+.active-link {
+  color: var(--primary);
+}
+
+.active-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background: var(--primary);
+  border-radius: 5px 5px 0 0;
+}
+
+/* RIGHT ACTIONS */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* DARK MODE BUTTON */
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--surface-soft);
+  color: var(--text-dark);
+
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* GET STARTED */
+
+.get-started-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  background: var(--primary);
+  color: white;
+
+  padding: 11px 21px;
+  border-radius: 30px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: all 0.25s ease;
+}
+
+.get-started-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(229, 36, 53, 0.18);
+}
+
+/* MOBILE MENU BUTTON */
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-dark);
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    height: 68px;
+  }
+
+  .navbar-container {
+    width: 92%;
+  }
+
+  .navbar-logo {
+    font-size: 25px;
+  }
+
+  .logo-heart {
+    font-size: 33px;
+  }
+
+  .nav-links {
+    display: none;
+
+    position: absolute;
+    top: 68px;
+    left: 0;
+
+    width: 100%;
+    height: auto;
+
+    padding: 20px 5%;
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-link {
+    height: 48px;
+    width: 100%;
+  }
+
+  .active-link::after {
+    display: none;
+  }
+
+  .navbar-actions {
+    margin-left: auto;
+    margin-right: 15px;
+    gap: 10px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .get-started-btn {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .get-started-btn {
+    display: none;
+  }
+
+}
